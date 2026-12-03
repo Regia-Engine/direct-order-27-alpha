@@ -2,10 +2,10 @@
 
 ![Direct Order 27 mark](.github/media/mark.svg)
 
-**Hover-tank strategy and first-person combat on Europa and Mars.**
+**Hover-tank strategy and first-person combat on Europa, Mars and Ganymede.**
 Command the base from your cockpit, or fly wing for someone who does.
 
-Direct Order 27 is set in 2161, in a solar system the machines have already stripped and left behind as scrap. Nothing makes more of it, so every wreck matters and the factions fight over each one. The alpha has two of them, the Remainder and Area 52, on two battlegrounds: Bore Twelve on Europa and The Switchbacks on Mars.
+Direct Order 27 is set in 2161, in a solar system the machines have already stripped and left behind as scrap. Nothing makes more of it, so every wreck matters and the factions fight over each one. The alpha has two of them, the Remainder and Area 52, on three battlegrounds: Bore Twelve on Europa, The Switchbacks on Mars and Washboard on Ganymede.
 
 A match has two jobs. The commander holds the Reclaimer: deploy it on a geyser, build the base and the fleet, and give orders from your own cockpit. Everyone else on the team is a wingman: escort, raid, scout, or take the fight to the enemy's base. Lose your hull and you eject; on foot you fight as a Rifleman, Sniper, Gunner or Jetpack, and only a pilot can get inside a building. Scrap is the only resource, lives are clones, and Steve keeps the score and calls the big moments out loud.
 
@@ -16,7 +16,7 @@ A match has two jobs. The commander holds the Reclaimer: deploy it on a geyser, 
 
 Stills of the game's own ships, pilots and maps. More about the game: [directorder27.com](https://directorder27.com).
 
-**In the alpha now:** two factions with their skirmisher, raider and warhull, plus the Reclaimer, Scavenger, Constructor, Turret and pilots on foot; two battlegrounds; a lobby where you pick your faction, ship, loadout and kit and ready up; Combat Exercises 0 (Controls) and 1 (Boots and Hulls) on the main menu; player-hosted matches; and every key binding in one plain-text file you can read and edit.
+**In the alpha now:** two factions with their skirmisher, raider and warhull, plus the Reclaimer, Scavenger, Constructor, Turret and pilots on foot; three battlegrounds; a lobby where you pick your faction, ship, loadout and kit and ready up; Combat Exercises 0 (Controls) and 1 (Boots and Hulls) on the main menu; player-hosted matches; replays with observer cameras; photo mode; and every key binding in one plain-text file you can read and edit.
 
 Everything that changed in the current build, and what is known to be broken, is in the notes of the latest release: [Releases](../../releases).
 
@@ -95,7 +95,7 @@ On Windows:
 
 The game updates itself: each time you start it, it checks for a new alpha build and installs it first (on Windows a window shows the download). An update downloads only the parts that changed, so a small patch is a few MB. Running the install line again also updates it.
 
-**Coming from an earlier alpha build (v0.1.4 or older)?** Its updater can no longer reach its download location, so it will not update by itself. Run the install line for your system once. It installs the current build over the old one, keeps your settings, keys and alpha username, and from then on the game updates itself again.
+**Coming from an earlier alpha build (v0.1.4 or older)?** Its updater can no longer reach its download location, so it will not update by itself. Run the install line for your system once. It installs the current build over the old one, keeps your settings, keys and alpha username, and from then on the game updates itself again. This one time it downloads the whole package, not just a patch, so allow for the full download size.
 
 ## Uninstall
 
