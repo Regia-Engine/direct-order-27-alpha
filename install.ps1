@@ -221,10 +221,13 @@ try {
   # different texture detail; video memory picks one, never the card's maker or model:
   #   LOW   8 GB of video memory or less, or graphics built into the CPU (they share system memory)
   #   HIGH  10 to 16 GB
-  #   ULTRA 20 GB or more
+  #   ULTRA 20 GB or more (not shipped in v0.1.5: a 20 GB or larger card gets HIGH, see $tiersShipped)
   # The game's own quality setting (how fast it runs) is separate and stays automatic; the package
-  # only decides which textures are on disk. $env:DO27_TIER = low|high|ultra overrides the choice,
+  # only decides which textures are on disk. $env:DO27_TIER = low|high overrides the choice,
   # and an update keeps the package you installed.
+  # The packages this release ships. v0.1.5 ships LOW and HIGH only; ULTRA returns in v0.1.6.
+  # To bring it back, add 'ultra' to this list: the auto choice, DO27_TIER and the kept package all follow it.
+  $tiersShipped = @('low', 'high')
   $gpuPick = $null
   $dxgi = DxgiCards
   if ($dxgi) { $gpuPick = $dxgi | Sort-Object { $_.Bytes } -Descending | Select-Object -First 1 }
@@ -236,7 +239,7 @@ try {
       Sort-Object { $_.Bytes } -Descending | Select-Object -First 1
   }
   $vramGB = if ($gpuPick) { [math]::Round($gpuPick.Bytes / 1GB) } else { 0 }
-  $autoTier = if ($vramGB -ge 20) { 'ultra' } elseif ($vramGB -ge 10) { 'high' } else { 'low' }
+  $autoTier = if ($vramGB -ge 20 -and $tiersShipped -contains 'ultra') { 'ultra' } elseif ($vramGB -ge 10) { 'high' } else { 'low' }
   # Less than 12 GB of system memory can't hold the bigger packages' textures beside the game.
   if ($memGB -lt 12) { $autoTier = 'low' }
   $gpuDesc = if ($gpuPick) { "$($gpuPick.Name), $vramGB GB video memory" } else { "$(if ($real.Count) { $real[0] } else { 'unknown graphics' }), video memory unknown" }
@@ -294,9 +297,15 @@ try {
   # The package: DO27_TIER, else the one installed (an update keeps it), else this PC's fit.
   $haveTier = if (Test-Path $tierFile) { (Get-Content $tierFile -TotalCount 1).Trim() } else { '' }
   if ($env:DO27_TIER) {
-    if ($env:DO27_TIER -notin @('low', 'high', 'ultra')) { Fail "DO27_TIER must be low, high or ultra (it is `"$($env:DO27_TIER)`")." }
+    if ($env:DO27_TIER -notin @('low', 'high', 'ultra')) { Fail "DO27_TIER must be low or high (it is `"$($env:DO27_TIER)`")." }
     $tier = $env:DO27_TIER
   } elseif ($haveTier -and $haveGame) { $tier = $haveTier } else { $tier = $autoTier }
+  # A package this release does not ship (ULTRA in v0.1.5, asked for or kept from an older install)
+  # falls back to HIGH. It is not an error and nothing of it is downloaded.
+  if ($tier -eq 'ultra' -and $tiersShipped -notcontains 'ultra') {
+    Say "The ULTRA package is not part of this update. ULTRA returns in a later update; you get the HIGH package for now."
+    $tier = 'high'
+  }
   $manName = "manifest-windows-$tier"
   if (-not $assets["$manName.json"]) { $manName = 'manifest-windows'; $tier = '' }   # a release from before the packages
   $tierUp = $tier.ToUpper()
@@ -350,7 +359,7 @@ try {
         Warn "A new build ($tag) is out, but updating needs about $NeedGB GB free on drive $driveName and you have $freeGB GB. Free some space, then run the install command again. Keeping the build you have."
         $todo = $null
       } else {
-        $smaller = if ($tier -eq 'ultra') { 'high' } elseif ($tier -eq 'high') { 'low' } else { '' }
+        $smaller = if ($tier -eq 'high') { 'low' } else { '' }
         Fail ("Not enough free space on drive ${driveName}: $freeGB GB free, the game needs about $NeedGB GB." +
           $(if ($smaller) { " Or install the smaller $($smaller.ToUpper()) package: set `$env:DO27_TIER='$smaller' in PowerShell, then run the install command again." } else { '' }))
       }

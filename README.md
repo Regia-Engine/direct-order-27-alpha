@@ -58,17 +58,18 @@ The alpha isn't signed with a certificate yet, so Windows may not know it:
 - **"Smart App Control blocked an app":** Smart App Control has no "run anyway". The installer tells you if it's on. To play, turn it off: Start > **Windows Security** > **App & browser control** > **Smart App Control settings** > **Off**.
 - **Your antivirus removes or blocks `do27_launcher.exe`:** allow the folder `%LOCALAPPDATA%\DO27-alpha` in your antivirus, then run the install line again.
 
-## Packages: LOW, HIGH, ULTRA
+## Packages: LOW and HIGH
 
 The installer reads your graphics card's video memory and picks one package. They differ only in texture detail:
 
 | Package | Chosen when | Download | Installed |
 | --- | --- | --- | --- |
 | LOW | under 10 GB of video memory, graphics built into the CPU, or under 12 GB of RAM | about 13 GB | about 17 GB |
-| HIGH | 10 GB of video memory or more | about 19 GB | about 24 GB |
-| ULTRA | 20 GB of video memory or more | about 27 GB | about 31 GB |
+| HIGH | 10 GB of video memory or more (20 GB cards get HIGH too) | about 19 GB | about 24 GB |
 
-The exact sizes of the current build are in its release notes. An update keeps the package you have. To choose one yourself, set `DO27_TIER` to `low`, `high` or `ultra` before the install line, for example on Linux: `DO27_TIER=low curl -fsSL https://raw.githubusercontent.com/Regia-Engine/direct-order-27-alpha/main/install.sh | bash`. On Windows: `$env:DO27_TIER='low'` in the same PowerShell window first.
+This alpha (v0.1.5) ships LOW and HIGH only. ULTRA returns in a later update; if you had ULTRA, the install line gives you HIGH for now.
+
+The exact sizes of the current build are in its release notes. An update keeps the package you have. To choose one yourself, set `DO27_TIER` to `low` or `high` before the install line, for example on Linux: `DO27_TIER=low curl -fsSL https://raw.githubusercontent.com/Regia-Engine/direct-order-27-alpha/main/install.sh | bash`. On Windows: `$env:DO27_TIER='low'` in the same PowerShell window first.
 
 ## What you need
 

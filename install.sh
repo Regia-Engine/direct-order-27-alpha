@@ -291,10 +291,14 @@ mem_gb=$(awk '/MemTotal/ {printf "%d", $2/1048576 + 0.5}' /proc/meminfo)
 # different texture detail; video memory picks one, never the card's maker or model:
 #   LOW   8 GB of video memory or less, or graphics built into the CPU (they share system memory)
 #   HIGH  10 to 16 GB
-#   ULTRA 20 GB or more
+#   ULTRA 20 GB or more (not shipped in v0.1.5: a 20 GB or larger card gets HIGH, see TIERS_SHIPPED)
 # The game's own quality setting (how fast it runs) is separate and stays automatic; the package
-# only decides which textures are on disk. DO27_TIER=low|high|ultra overrides the choice, and an
+# only decides which textures are on disk. DO27_TIER=low|high overrides the choice, and an
 # update keeps the package you installed.
+# The packages this release ships. v0.1.5 ships LOW and HIGH only; ULTRA returns in v0.1.6.
+# To bring it back, add "ultra" to this list: the auto choice, DO27_TIER and the kept package all follow it.
+TIERS_SHIPPED="low high"
+tier_shipped() { case " $TIERS_SHIPPED " in *" $1 "*) return 0 ;; esac; return 1; }
 # Every Vulkan device: "<type>\t<largest device-local heap in bytes>\t<name>".
 vk_heaps=$(vulkaninfo 2>/dev/null | awk '
   /^GPU[0-9]+:/ {dev=$1; sz=0}
@@ -314,7 +318,7 @@ if [ -n "$gpu_pick" ]; then
   gpu_name=$(printf '%s' "$gpu_pick" | cut -f3)
   vram_b=$(printf '%s' "$gpu_pick" | cut -f2)
   vram_gb=$(awk -v b="$vram_b" 'BEGIN {printf "%d", b / 1073741824 + 0.5}')
-  if [ "$vram_gb" -ge 20 ]; then auto_tier=ultra; elif [ "$vram_gb" -ge 10 ]; then auto_tier=high; else auto_tier=low; fi
+  if [ "$vram_gb" -ge 20 ] && tier_shipped ultra; then auto_tier=ultra; elif [ "$vram_gb" -ge 10 ]; then auto_tier=high; else auto_tier=low; fi
   gpu_desc="$gpu_name, $vram_gb GB video memory"
 else
   gpu_name=$(printf '%s\n' "$vk_heaps" | awk -F'\t' '$1 ~ /INTEGRATED/ {print $3; exit}')
@@ -405,11 +409,17 @@ GAME="$DEST/game"
 # The package: DO27_TIER, else the one installed (an update keeps it), else this PC's fit.
 have_tier=$(cat "$DEST/TIER" 2>/dev/null || true)
 if [ -n "${DO27_TIER:-}" ]; then
-  case "$DO27_TIER" in low|high|ultra) tier=$DO27_TIER ;; *) die "DO27_TIER must be low, high or ultra (it is \"$DO27_TIER\")." ;; esac
+  case "$DO27_TIER" in low|high|ultra) tier=$DO27_TIER ;; *) die "DO27_TIER must be low or high (it is \"$DO27_TIER\")." ;; esac
 elif [ -n "$have_tier" ] && [ -x "$GAME/run.sh" ]; then
   tier=$have_tier
 else
   tier=$auto_tier
+fi
+# A package this release does not ship (ULTRA in v0.1.5, asked for or kept from an older install)
+# falls back to HIGH. It is not an error and nothing of it is downloaded.
+if [ "$tier" = ultra ] && ! tier_shipped ultra; then
+  say "The ULTRA package is not part of this update. ULTRA returns in a later update; you get the HIGH package for now."
+  tier=high
 fi
 TIER_UP=$(printf '%s' "$tier" | tr '[:lower:]' '[:upper:]')
 man_name="manifest-linux-$tier"
@@ -474,7 +484,7 @@ else
     [ "$tier" = "$auto_tier" ] || say "(Chosen with DO27_TIER or kept from your install; this PC fits the ${auto_tier^^} package.)"
   fi
   if [ "$free_b" -lt "$need_b" ]; then
-    smaller=""; [ "$tier" = ultra ] && smaller=high; [ "$tier" = high ] && smaller=low
+    smaller=""; [ "$tier" = high ] && smaller=low
     die "Not enough free space in your home folder: $(( free_b / 1073741824 )) GB free, this needs $(( need_b / 1073741824 )) GB. Free some space and run the command again.${smaller:+ Or install the smaller ${smaller^^} package: curl -fsSL $RAW/install.sh | env DO27_TIER=$smaller bash}"
   fi
   total=${#todo[@]}
