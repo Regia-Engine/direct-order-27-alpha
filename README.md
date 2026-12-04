@@ -80,14 +80,14 @@ On Linux:
 - On Debian with an NVIDIA card: enable the `contrib` and `non-free` sources, run `sudo apt install nvidia-driver firmware-misc-nonfree` ([Debian guide](https://wiki.debian.org/NvidiaGraphicsDrivers)), restart, then run the install line.
 - On Debian, your account needs `sudo` (if you set a root password during setup, it doesn't have it). The installer tells you the one `su -c` line to run instead if it can't use `sudo`.
 - A graphics card with Vulkan: an NVIDIA RTX 2080 or newer, or an AMD RX 6000 or newer
-- An NVMe SSD with 25 to 40 GB free, depending on the package (see **Packages**; the installer checks it)
+- An NVMe SSD with 20 to 30 GB free, depending on the package (see **Packages**; the installer checks it)
 - 16 GB of RAM
 
 On Windows:
 
 - Windows 10 (version 21H2 or newer) or Windows 11, 64-bit
 - A graphics card with DirectX 12 and an up-to-date driver: an NVIDIA RTX 2080 or newer, or an AMD RX 6000 or newer
-- An SSD with 25 to 40 GB free on the drive Windows is on, depending on the package (see **Packages**; the installer checks it)
+- An SSD with 20 to 30 GB free on the drive Windows is on, depending on the package (see **Packages**; the installer checks it)
 - 16 GB of RAM
 
 **Weaker PCs.** The floor the alpha is being tuned for is the **ULTRA LOW** graphics setting: a 64-bit quad-core CPU, 6 GB of RAM, and integrated graphics of the AMD Radeon 610M or Intel Iris Xe class, with Vulkan (Linux) or DirectX 12 (Windows). That is a target the team is still working toward, not a promise yet. On such a PC, install the LOW package and use the **ULTRA LOW** graphics setting in the game (**Settings > VIDEO**). A weak PC that was on Low is moved to ULTRA LOW once, the first time the game starts; after that, your choice stays.
