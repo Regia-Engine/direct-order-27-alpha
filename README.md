@@ -90,7 +90,7 @@ On Windows:
 - An SSD with 20 to 30 GB free on the drive Windows is on, depending on the package (see **Packages**; the installer checks it)
 - 16 GB of RAM
 
-**Weaker PCs.** The floor the alpha is being tuned for is the **ULTRA LOW** graphics setting: a 64-bit quad-core CPU, 6 GB of RAM, and integrated graphics of the AMD Radeon 610M or Intel Iris Xe class, with Vulkan (Linux) or DirectX 12 (Windows). That is a target the team is still working toward, not a promise yet. On such a PC, install the LOW package and use the **ULTRA LOW** graphics setting in the game (**Settings > VIDEO**). A weak PC that was on Low is moved to ULTRA LOW once, the first time the game starts; after that, your choice stays.
+**Weaker PCs.** The game has an **ULTRA LOW** graphics setting: install the LOW package and pick **ULTRA LOW** in the game (**Settings > VIDEO**). A weak PC that was on Low is moved to ULTRA LOW once, the first time the game starts; after that, your choice stays.
 
 ## Update
 
