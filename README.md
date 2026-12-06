@@ -5,7 +5,7 @@
 **Hover-tank strategy and first-person combat on Europa, Mars and Ganymede.**
 Command the base from your cockpit, or fly wing for someone who does.
 
-Direct Order 27 is set in 2161, in a solar system the machines have already stripped and left behind as scrap. Nothing makes more of it, so every wreck matters and the factions fight over each one. The alpha has two of them, the Remainder and Area 52, on three battlegrounds: Bore Twelve on Europa, The Switchbacks on Mars and Washboard on Ganymede.
+Direct Order 27 is set in 2161, in a solar system the machines have already stripped and left behind as scrap. Nothing makes more of it, so every wreck matters and the factions fight over each one. The alpha has two of them, the Remainder and Area 52, on three battlegrounds: Bore Twelve on Europa, The Switchbacks on Mars and Ridgeback on Iapetus.
 
 A match has two jobs. The commander holds the Reclaimer: deploy it on a geyser, build the base and the fleet, and give orders from your own cockpit. Everyone else on the team is a wingman: escort, raid, scout, or take the fight to the enemy's base. Lose your hull and you eject; on foot you fight as a Rifleman, Sniper, Gunner or Jetpack, and only a pilot can get inside a building. Scrap is the only resource, lives are clones, and Steve keeps the score and calls the big moments out loud.
 
