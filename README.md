@@ -64,8 +64,8 @@ The installer reads your graphics card's video memory and picks one package. The
 
 | Package | Chosen when | Download | Installed |
 | --- | --- | --- | --- |
-| LOW | under 10 GB of video memory, graphics built into the CPU, or under 12 GB of RAM | about 13 GB | about 17 GB |
-| HIGH | 10 GB of video memory or more (20 GB cards get HIGH too) | about 19 GB | about 24 GB |
+| LOW | under 10 GB of video memory, graphics built into the CPU, or under 12 GB of RAM | about 16 GB | about 22 GB |
+| HIGH | 10 GB of video memory or more (20 GB cards get HIGH too) | about 22 GB | about 28 GB |
 
 This alpha (v0.1.5) ships LOW and HIGH only. ULTRA returns in a later update; if you had ULTRA, the install line gives you HIGH for now.
 
@@ -80,14 +80,14 @@ On Linux:
 - On Debian with an NVIDIA card: enable the `contrib` and `non-free` sources, run `sudo apt install nvidia-driver firmware-misc-nonfree` ([Debian guide](https://wiki.debian.org/NvidiaGraphicsDrivers)), restart, then run the install line.
 - On Debian, your account needs `sudo` (if you set a root password during setup, it doesn't have it). The installer tells you the one `su -c` line to run instead if it can't use `sudo`.
 - A graphics card with Vulkan: an NVIDIA RTX 2080 or newer, or an AMD RX 6000 or newer
-- An NVMe SSD with 20 to 30 GB free, depending on the package (see **Packages**; the installer checks it)
+- An NVMe SSD with 25 to 31 GB free, depending on the package (see **Packages**; the installer checks it)
 - 16 GB of RAM
 
 On Windows:
 
 - Windows 10 (version 21H2 or newer) or Windows 11, 64-bit
 - A graphics card with DirectX 12 and an up-to-date driver: an NVIDIA RTX 2080 or newer, or an AMD RX 6000 or newer
-- An SSD with 20 to 30 GB free on the drive Windows is on, depending on the package (see **Packages**; the installer checks it)
+- An SSD with 25 to 31 GB free on the drive Windows is on, depending on the package (see **Packages**; the installer checks it)
 - 16 GB of RAM
 
 **Weaker PCs.** The game has an **ULTRA LOW** graphics setting: install the LOW package and pick **ULTRA LOW** in the game (**Settings > VIDEO**). A weak PC that was on Low is moved to ULTRA LOW once, the first time the game starts; after that, your choice stays.
