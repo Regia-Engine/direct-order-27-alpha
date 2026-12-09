@@ -2,12 +2,12 @@
 
 ![Direct Order 27 mark](.github/media/mark.svg)
 
-**Hover-tank strategy and first-person combat on Europa, Mars and Ganymede.**
+**Hover-tank strategy and first-person combat on Europa, Mars and Iapetus.**
 Command the base from your cockpit, or fly wing for someone who does.
 
 Direct Order 27 is set in 2161, in a solar system the machines have already stripped and left behind as scrap. Nothing makes more of it, so every wreck matters and the factions fight over each one. The alpha has two of them, the Remainder and Area 52, on three battlegrounds: Bore Twelve on Europa, The Switchbacks on Mars and Ridgeback on Iapetus.
 
-A match has two jobs. The commander holds the Reclaimer: deploy it on a geyser, build the base and the fleet, and give orders from your own cockpit. Everyone else on the team is a wingman: escort, raid, scout, or take the fight to the enemy's base. Lose your hull and you eject; on foot you fight as a Rifleman, Sniper, Gunner or Jetpack, and only a pilot can get inside a building. Scrap is the only resource, lives are clones, and Steve keeps the score and calls the big moments out loud.
+A match has two jobs. The commander holds the Reclaimer: deploy it on a geyser, build the base and the fleet, and give orders from your own cockpit. Everyone else on the team is a wingman: escort, raid, scout, or take the fight to the enemy's base. Lose your hull and you eject; on foot you fight as a Rifleman, Sniper, Gunner or Jetpack, and only a pilot can get inside a building. Scrap is the only resource, lives are clones, and Joe keeps the score and calls the big moments out loud.
 
 | | |
 |---|---|
@@ -66,6 +66,8 @@ The installer reads your graphics card's video memory and picks one package. The
 | --- | --- | --- | --- |
 | LOW | under 10 GB of video memory, graphics built into the CPU, or under 12 GB of RAM | about 16 GB | about 22 GB |
 | HIGH | 10 GB of video memory or more (20 GB cards get HIGH too) | about 22 GB | about 28 GB |
+
+Sizes here count 1 GB as 1024³ bytes, the way the installer and Windows show them. The release notes count 1 GB as 1000³ bytes, so the same packages read as about 17.3 and 23.5 GB there.
 
 This alpha (v0.1.5) ships LOW and HIGH only. ULTRA returns in a later update; if you had ULTRA, the install line gives you HIGH for now.
 

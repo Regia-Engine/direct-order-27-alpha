@@ -485,7 +485,7 @@ try {
   # 5. First-launch preparation (--prepare): verify the shipped cook cache covers
   # both alpha maps and cook any miss, headless, so the first match never waits
   # on texture cooking. Runs after a fresh install and after every update (the
-  # GPU pipeline warm is Ferrite's half; this is the DO27 CPU half). A warning
+  # GPU pipeline warm is Regia's half; this is the DO27 CPU half). A warning
   # here never blocks the game.
   if ($prepared -and -not $env:DO27_SKIP_PREPARE) {
     Say 'Preparing the game for this PC (one-time, after install/update)...'

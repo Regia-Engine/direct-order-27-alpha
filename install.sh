@@ -638,7 +638,7 @@ fi
 # 5. First-launch preparation (--prepare): verify the shipped cook cache covers
 # both alpha maps and cook any miss, headless, so the first match never waits on
 # texture cooking. Runs after a fresh install and after every update (the GPU
-# pipeline warm is Ferrite's half; this is the DO27 CPU half). A warning here
+# pipeline warm is Regia's half; this is the DO27 CPU half). A warning here
 # never blocks the game: a miss just means this run takes a little longer and
 # the first launch still works.
 if [ "$prepared" = 1 ] && [ -z "${DO27_SKIP_PREPARE:-}" ]; then
